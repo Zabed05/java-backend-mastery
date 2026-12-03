@@ -13,5 +13,8 @@ public class Main {
 
         System.out.println(order == order2); //In singleton its giving true, so this order and order2 reference same object
         // but in prototype, its giving false
+
+        CartService cart = context.getBean(CartService.class);
+        System.out.println(cart.getValue(1));
     }
 }
