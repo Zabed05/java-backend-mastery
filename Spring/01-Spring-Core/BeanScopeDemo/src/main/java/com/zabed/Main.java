@@ -16,5 +16,7 @@ public class Main {
 
         CartService cart = context.getBean(CartService.class);
         System.out.println(cart.getValue(1));
+
+//        context.close();
     }
 }
