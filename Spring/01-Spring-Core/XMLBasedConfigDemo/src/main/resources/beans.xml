@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+    <bean id = "paymentService" name="payment" class = "com.zabed.PaymentService">
+        <constructor-arg index="0" value="UPI"/>
+        <constructor-arg index="1" value="3"/>
+    </bean>
+
+<!--    constructor Injection-->
+    <bean id = "orderService" class = "com.zabed.OrderService">
+        <constructor-arg ref="paymentService"/>
+    </bean>
+
+<!--    Setter Injection-->
+<!--    <bean id = "orderService" class = "com.zabed.OrderService">-->
+<!--        <property name="paymentService" ref="paymentService"/> -->
+<!--    </bean>-->
+
+
+<!--    <bean id = "orderService2" name = "order2, duplicateOrder" class = "com.zabed.OrderService"/>-->
+<!--   we can give multiple name of a bean -->
+
+<!--    <bean id="userService" class="com.zabed.UserService" scope="prototype">-->
+<!--        <constructor-arg name ="usernames">-->
+<!--            <list>-->
+<!--                <value>Zabed</value>-->
+<!--                <value>Aditya</value>-->
+<!--                <value>Rahul</value>-->
+<!--            </list>-->
+<!--        </constructor-arg>-->
+
+<!--        we can also pass map like this &ndash;&gt;-->
+<!--        <constructor-arg name ="usernames">-->
+<!--            <map>-->
+<!--                <entry key="" value=""/>-->
+<!--                <entry key="" value=""/>-->
+<!--                <entry key="" value=""/>-->
+<!--            </map>-->
+<!--        </constructor-arg>-->
+
+<!--    </bean>-->
+
+</beans>
